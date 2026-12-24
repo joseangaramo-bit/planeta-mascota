@@ -115,11 +115,10 @@ a{color:inherit}
 .prod{display:flex;flex-direction:column;position:relative}
 .prod .foto{position:relative;height:178px;display:flex;align-items:flex-end;justify-content:center;border-bottom:14px solid var(--naranja)}
 .prod:last-child .foto::after{content:"";position:absolute;left:100%;bottom:-14px;height:14px;width:100vw;background:var(--naranja)}
-.prod .foto svg{height:138px;width:auto;max-width:86%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 3px 3px #0003)}
+.prod .foto>:is(svg,img){height:138px;width:auto;max-width:86%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 3px 3px #0003)}
 .prod .foto svg[viewBox="0 0 120 120"],.prod .foto svg[viewBox="0 0 120 110"]{height:96px}
 .prod .foto svg[viewBox="0 0 170 110"],.prod .foto svg[viewBox="0 0 150 110"],.prod .foto svg[viewBox="0 0 130 130"]{height:108px}
-.prod:hover .foto svg{transform:scale(1.1) rotate(-3deg)}
-.prod.mira .foto svg{animation:mirame .7s .5s 2}
+.prod:hover .foto>:is(svg,img){transform:scale(1.1) rotate(-3deg)}
 @keyframes mirame{30%{transform:translateY(-22px) rotate(-5deg)}65%{transform:none}80%{transform:translateY(-7px)}}
 .etiqueta{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;margin:-5px 8px 0;padding:14px 14px 14px;background:#fff;border-radius:5px 5px 12px 12px;box-shadow:0 5px 14px #0000001f}
 .etiqueta h3{font-size:1.05rem;font-weight:800;line-height:1.2}
@@ -132,6 +131,43 @@ a{color:inherit}
 
 .puesto{position:absolute;left:12px;top:0;width:34px;height:34px;border-radius:50%;background:var(--negro);color:#fff;font-weight:900;display:grid;place-items:center}
 .ver-todo{text-align:center;margin-top:34px}
+
+.prod .foto>img{height:152px}
+.de{font-size:.85rem;font-weight:800;margin-bottom:2px}
+.kilos{font-weight:700;margin-bottom:8px}select.kilos{width:100%;min-height:44px;padding:4px 10px}
+span.kilos{display:flex;align-items:center;min-height:44px}
+.etiqueta .precio.sin{font-size:1rem;font-weight:700;color:var(--gris)}
+.tcg{border-radius:50%;background:#fff;height:auto}
+
+/* línea TCG */
+.linea-tcg{padding:0 0 84px}
+.tcg-cab{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;margin-bottom:26px}
+.tcg-cab .tcg{width:104px;box-shadow:0 4px 16px #0003}.tcg-cab p{color:var(--gris);margin-top:8px;max-width:36em}
+.marcas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.marcas a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 12px 16px;border-radius:20px;background:var(--fondo);text-decoration:none;transition:background .2s}
+.marcas a:hover{background:var(--claro)}
+.m-logo{height:62px;display:grid;place-items:center}.m-logo img{max-height:58px;max-width:min(100%,140px);width:auto;height:auto}
+.m-bolsa{height:150px;width:auto;margin:12px 0 14px;transition:transform .35s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 4px 5px #0003)}
+.marcas a:hover .m-bolsa{transform:translateY(-6px) rotate(-3deg)}
+.marcas small{font-size:.9rem;font-weight:600;margin-top:auto}
+.marcas .m-todo{justify-content:center;gap:16px;background:var(--negro);color:#fff}.marcas .m-todo:hover{background:#3a3a3a}.m-todo .tcg{width:96px}
+.con-tcg{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:12px;font-weight:700;text-decoration:none}.con-tcg .tcg{width:46px;box-shadow:0 2px 8px #0003}.con-tcg:hover{text-decoration:underline}
+.cosa .bolsa{width:auto;height:104px}
+.con-logo img{display:block;height:52px;width:auto}
+.cats .pill-tcg{gap:9px;padding:4px 18px 4px 5px}.pill-tcg .tcg{width:36px}
+.pie-tcg{display:flex!important;align-items:center;gap:12px;text-decoration:none;font-weight:700}.pie-web .pie-tcg img{width:62px}
+
+/* volver al inicio: el perro pasa de acá al planeta de la portada */
+.volver{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:4px 22px 4px 5px;border-radius:99px;background:#fff;font-weight:800;text-decoration:none;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.volver:hover{transform:translateX(-4px)}.volver:active{transform:scale(.96)}
+.cat-cab .volver{margin-bottom:18px}.ver-todo .volver{background:var(--claro)}
+.mini-planeta{position:relative;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 118%,var(--naranja) 58%,#0000 59%),#fff;box-shadow:inset 0 0 0 2px var(--negro)}
+.mini-planeta img{position:absolute;left:9px;bottom:12px;width:25px;transition:transform .3s}
+.volver:hover .mini-planeta img{transform:scaleX(-1) translateY(-3px)}
+.perro img,.cat-cab .mini-planeta img{view-transition-name:perro}
+::view-transition-group(perro){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,1.3,.5,1);z-index:2}
+.viaja .perro,.viaja .planeta{animation:none}
+#cabeza nav .a-inicio{display:none}body:not([data-vista=web]) #cabeza nav .a-inicio{display:inline}
 
 /* qué estás buscando */
 .buscas{padding:0 0 84px}.buscas h2{margin-bottom:26px}
@@ -270,7 +306,7 @@ select{min-height:46px;padding:6px 12px;border:2px solid #8a8a8a;border-radius:1
 .cerrar{width:48px;height:48px;border-radius:50%;border:0;background:var(--fondo);font-size:1.6rem;line-height:1}
 .cerrar:hover{background:var(--claro)}
 .renglon{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
-.mini{height:56px;display:grid;place-items:center}.mini svg{max-width:52px;height:52px}
+.mini{height:56px;display:grid;place-items:center}.mini>*{max-width:52px;height:52px;width:auto}
 .total{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:900;padding:18px 0 6px}
 .suma{background:var(--claro);border-radius:12px;padding:12px 14px;margin:8px 0 18px}
 .suma a{font-weight:700}
@@ -343,7 +379,7 @@ input:focus{border-color:var(--negro)}
 #aviso.ver{transform:translate(-50%,0);visibility:visible}
 #aviso button{background:none;border:0;color:var(--naranja);font-weight:800;text-decoration:underline;min-height:44px}
 
-@media(max-width:1000px){.pasos{grid-template-columns:1fr 1fr}.cat-lista .estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.club-texto,.calc-arriba{grid-template-columns:1fr}.club-texto .btn{justify-self:start}}
+@media(max-width:1000px){.marcas{grid-template-columns:repeat(3,minmax(0,1fr))}.marcas .m-todo{display:none}.pasos{grid-template-columns:1fr 1fr}.cat-lista .estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.club-texto,.calc-arriba{grid-template-columns:1fr}.club-texto .btn{justify-self:start}}
 @media(max-width:860px){
   .demo{padding:0 14px;gap:0 14px;font-size:.8rem}.demo-nota{font-size:0}.demo-nota::before{content:"Demo";font-size:.8rem}
   #cabeza .ancho{height:68px;gap:10px}#cabeza .marca img{width:126px}
@@ -358,16 +394,18 @@ input:focus{border-color:var(--negro)}
   .ver-todo{margin-top:24px}.rubros{gap:12px}.rubro{grid-column:1/-1;padding:24px;min-height:0}.chapitas{padding-top:92px}.rubro>img{width:150px}
   .cat-cab{padding:22px 0}.cat-cab h1{margin-bottom:16px}.para{display:flex;margin-right:0}.para a{flex:1;justify-content:center;padding:6px 8px;gap:7px}.para a img{height:24px}
   .cat-cab .cats{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:0 20px}
-  .cat-cab .cats a{flex:none;padding:8px 16px}
+  .cat-cab .cats a{flex:none;padding:8px 16px}.cat-cab .cats .pill-tcg{order:-1;padding:4px 16px 4px 5px}
   .cat-orden label{font-size:0}#cuenta-prod{white-space:nowrap}.cat-orden select{font-size:1rem}
   .cat-cuerpo{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}.cat-cuerpo aside{position:static;max-height:none}
   .filtros{margin-top:12px;border:2px solid var(--negro);border-radius:14px;padding:0 16px}.filtros summary{display:block;font-weight:800;padding:12px 0;cursor:pointer}.filtros[open]{padding-bottom:14px}
   .cat-lista .estantes{grid-template-columns:1fr 1fr;padding:16px 2px 18px}
-  #cabeza nav{display:flex}#cabeza nav a:not(:first-child){display:none}#cuenta span{display:none}
+  #cabeza nav{display:flex}#cabeza nav a{display:none}body[data-vista=web] #cabeza nav a:nth-child(2){display:inline}
+  .tcg-cab{grid-template-columns:auto 1fr;gap:16px}.tcg-cab .tcg{width:76px}.tcg-cab .btn{grid-column:1/-1}.marcas{gap:8px}.marcas a{padding:12px 6px}.m-logo{height:44px}.m-logo img{max-height:40px;max-width:84px}.m-bolsa{height:104px}.marcas small{font-size:.85rem}.linea-tcg{padding-bottom:56px}
+  .cosa .bolsa{width:auto;height:76px}.con-tcg{margin-top:6px}.con-tcg .tcg{width:40px}#cuenta span{display:none}
   .pasear{gap:10px}#visitar.listo{min-width:0;flex:0 1 210px;padding:8px 14px 10px;font-size:1rem}
   .pasos{gap:10px}.pasos li{padding:16px}
   .vidriera{padding:0 8px 8px}.toldo{margin:0 -12px}.adentro{padding:46px 4px 24px}
-  .prod .foto{height:146px}.prod .foto svg{height:112px}
+  .prod .foto{height:146px}.prod .foto>:is(svg,img){height:112px}.prod .foto>img{height:124px}
   .etiqueta{margin:-5px 5px 0;padding:12px 10px}
   .arco{height:200px}.va>div{width:72px;margin-left:-36px}.hito span{width:28px;height:28px;margin-left:-14px;font-size:.85rem}
   .metas{grid-template-columns:1fr}
@@ -386,9 +424,9 @@ input:focus{border-color:var(--negro)}
 </style>
 </head>
 <body>
-<div class="demo"><span class="demo-nota">Demo con datos inventados</span><a href="#web">Página web</a><a href="#local">Panel del local</a><button class="demo-reset" id="reset">Empezar de nuevo</button></div>
+<div class="demo"><span class="demo-nota">Demo con precios inventados</span><a href="#web">Página web</a><a href="#local">Panel del local</a><button class="demo-reset" id="reset">Empezar de nuevo</button></div>
 <header id="cabeza"><div class="ancho"><a href="#web" class="marca"><img id="logo" alt="Planeta Mascota, inicio" width="1286" height="473"></a>
-  <nav aria-label="Secciones"><a href="#catalogo">Productos</a><a href="#puntos-info">Puntos</a><a href="#donde">El local</a></nav>
+  <nav aria-label="Secciones"><a href="#web" class="a-inicio">Inicio</a><a href="#catalogo">Productos</a><a href="#puntos-info">Puntos</a><a href="#donde">El local</a></nav>
   <a class="ico" id="cuenta" href="#puntos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 20.5c.8-4.3 4-6 8-6s7.200 1.700 8 6"/></svg><span>Ingresar</span></a>
   <button class="ico" id="ver-carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4h3l2.300 11h10.400l2.300-8H6.300"/><circle cx="9.500" cy="19.300" r="1.500"/><circle cx="16.800" cy="19.300" r="1.500"/></svg><b id="cuantos" class="num" hidden></b></button></div></header>
 <main id="app"></main>
@@ -421,24 +459,13 @@ const ART = {
   correa: `<svg viewBox="0 0 120 124" aria-hidden="true"><path d="M30 40c0-34 46-34 46 0 0 30-52 30-52 58 0 18 30 20 62 14" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M82 112h22" stroke="${N}" stroke-width="13" stroke-linecap="round"/></svg>`,
   shampoo: `<svg viewBox="0 0 80 140" aria-hidden="true"><rect x="27" y="6" width="26" height="24" rx="5" fill="${N}"/><path d="M12 48q0-20 28-20t28 20v76q0 10-10 10H22q-10 0-10-10z" fill="${O}"/><rect x="12" y="66" width="56" height="42" fill="#fff"/><path d="M40 73q11 14 11 20a11 11 0 0 1-22 0q0-6 11-20z" fill="${N}"/></svg>`,
 };
-// Productos inventados. [id, nombre, detalle, precio, para, categoría, tipo, dibujo, { edad, mordida, marca }]
+// Productos inventados: [id, nombre, detalle, precio, para, categoría, tipo, dibujo]. El balanceado es real y está en tcg.js
 const A = "alimento", C = "accesorios", H = "higiene";
 const PRODUCTOS = [
-  [1, "Alimento perro adulto", "Mordida grande, 15 kg", 48000, "perro", A, "Balanceado", "perro", { edad: "Adulto", mordida: "Grande", marca: "Marca A" }],
-  [11, "Alimento perro adulto", "Mordida mediana, 15 kg", 46500, "perro", A, "Balanceado", "perro", { edad: "Adulto", mordida: "Mediana", marca: "Marca B" }],
-  [12, "Alimento perro adulto", "Mordida pequeña, 7,5 kg", 29800, "perro", A, "Balanceado", "cachorro", { edad: "Adulto", mordida: "Pequeña", marca: "Marca A" }],
-  [2, "Alimento cachorro", "Mordida pequeña, 3 kg", 14500, "perro", A, "Balanceado", "cachorro", { edad: "Cachorro", mordida: "Pequeña", marca: "Marca A" }],
-  [13, "Alimento cachorro", "Mordida grande, 15 kg", 52000, "perro", A, "Balanceado", "perro", { edad: "Cachorro", mordida: "Grande", marca: "Marca C" }],
-  [14, "Alimento perro senior", "Mordida pequeña, 7,5 kg", 33500, "perro", A, "Balanceado", "cachorro", { edad: "Senior", mordida: "Pequeña", marca: "Marca C" }],
-  [15, "Alimento perro senior", "Mordida mediana, 15 kg", 51000, "perro", A, "Balanceado", "perro", { edad: "Senior", mordida: "Mediana", marca: "Marca B" }],
-  [3, "Alimento gato adulto", "Bolsa de 7,5 kg", 36000, "gato", A, "Balanceado", "gato", { edad: "Adulto", marca: "Marca A" }],
-  [16, "Alimento gato castrado", "Bolsa de 7,5 kg", 38900, "gato", A, "Balanceado", "gatito", { edad: "Adulto", marca: "Marca B" }],
-  [4, "Alimento gatito", "Bolsa de 1,5 kg", 9800, "gato", A, "Balanceado", "gatito", { edad: "Gatito", marca: "Marca A" }],
-  [17, "Alimento gato senior", "Bolsa de 3 kg", 19900, "gato", A, "Balanceado", "gato", { edad: "Senior", marca: "Marca C" }],
-  [5, "Lata de carne", "340 g", 3200, "perro", A, "Latas y sobres", "lata", { marca: "Marca B" }],
-  [18, "Lata de pollo", "340 g", 3200, "gato", A, "Latas y sobres", "lata", { marca: "Marca B" }],
-  [19, "Sobre con salsa", "85 g", 1500, "gato", A, "Latas y sobres", "sobre", { marca: "Marca A" }],
-  [20, "Sobre cachorro", "100 g", 1700, "perro", A, "Latas y sobres", "sobre", { marca: "Marca A" }],
+  [5, "Lata de carne", "340 g", 3200, "perro", A, "Latas y sobres", "lata"],
+  [18, "Lata de pollo", "340 g", 3200, "gato", A, "Latas y sobres", "lata"],
+  [19, "Sobre con salsa", "85 g", 1500, "gato", A, "Latas y sobres", "sobre"],
+  [20, "Sobre cachorro", "100 g", 1700, "perro", A, "Latas y sobres", "sobre"],
   [21, "Huesitos dentales", "Pack de 7", 5400, "perro", A, "Snacks", "hueso"],
   [22, "Bocaditos de premio", "Bolsa de 100 g", 3900, "perro", A, "Snacks", "hueso"],
   [23, "Snack de pescado", "Bolsa de 60 g", 2900, "gato", A, "Snacks", "sobre"],
@@ -456,9 +483,9 @@ const PRODUCTOS = [
   [31, "Piedras aglomerantes", "Bolsa de 8 kg", 12800, "gato", H, "Piedras sanitarias", "piedras"],
   [10, "Shampoo suave", "Botella de 250 ml", 6900, "", H, "Baño y cuidado", "shampoo"],
   [32, "Shampoo pelo largo", "Botella de 500 ml", 9900, "perro", H, "Baño y cuidado", "shampoo"],
-].map(([id, nombre, detalle, precio, para, cat, tipo, art, mas]) => ({ id, nombre, detalle, precio, para, cat, tipo, art, ...mas }));
+].map(([id, nombre, detalle, precio, para, cat, tipo, art]) => ({ id, nombre, detalle, precio, para, cat, tipo, art }));
 // en el sistema real sale de las ventas
-const VENDIDOS = [1, 9, 3, 2, 7, 11, 5, 16, 8, 6, 21, 19, 10, 31];
+const VENDIDOS = [101, 116, 131, 9, 112, 106, 141, 7, 126, 115, 8, 145, 6, 21, 151, 10];
 
 const hace = (d) => new Date(Date.now() - d * 864e5).toISOString();
 const compra = (d, monto) => ({ f: hace(d), det: "Compra de " + plata(monto), pts: Math.floor(monto / 100) });
@@ -471,9 +498,9 @@ const inicial = () => ({
     { id: 3, nombre: "Carla Muestra", tel: "1100000003", mascota: "Rocco y Nina", movs: [compra(6, 96000), compra(35, 104000), compra(66, 118000)] },
   ],
   sesion: null, carrito: {},
-  pedidos: [{ id: 1, cliente: 2, items: [{ nombre: "Alimento cachorro", cant: 1 }, { nombre: "Pelota resistente", cant: 2 }], total: 22900, f: hace(0.1) }],
+  pedidos: [{ id: 1, cliente: 2, items: [{ nombre: "Cama redonda", cant: 1 }, { nombre: "Pelota resistente", cant: 2 }], total: 37900, f: hace(0.1) }],
 });
-const CLAVE = "planeta-mascota-demo-2";
+const CLAVE = "planeta-mascota-demo-3";
 let e;
 try { e = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
 if (!e) e = inicial();
@@ -496,31 +523,91 @@ function avisar(texto, deshacer) {
 }
 
 
+/* ---------- línea TCG (Tit Can Gross S.A.) ---------- */
+// Nombres, proteína, pesos y fotos: titcangross.com.ar, leído el 24/12/2026. Sin precio hasta que lo pase Mauricio.
+// [id, foto, para, edad, nombre, gama y proteína, kilos, mordida, cuidado]
+const MARCAS_TCG = { "Master Crock": "master-crock", "Upper Crock": "upper-crock", "Gran Pastor": "gran-pastor", "Gran Persa": "gran-persa", "Rey Can": "rey-can", "Rey Cat": "rey-cat", "Simpli Crock": "simpli-crock", "Tigre": "tigre", "Chasque": "chasque" };
+const CHICA = "Pequeña", GRANDE = "Mediana y grande";
+const TCG = Object.entries({
+  "Master Crock": [
+    [101, "master-grandes", "perro", "Adulto", "Perro adulto, razas medianas y grandes", "Super premium, 26% de proteína", [20, 10, 2], GRANDE],
+    [102, "master-pequenas", "perro", "Adulto", "Perro adulto, razas pequeñas", "Super premium, 28% de proteína", [15, 2], CHICA],
+    [103, "master-light", "perro", "Adulto", "Perro adulto light", "Super premium, 24% de proteína", [15], "", "Light"],
+    [104, "master-cachorro-grandes", "perro", "Cachorro", "Cachorro, razas medianas y grandes", "Super premium, 30% de proteína", [15], GRANDE],
+    [105, "master-cachorro-pequenas", "perro", "Cachorro", "Cachorro, razas pequeñas", "Super premium, 30% de proteína", [8, 1], CHICA],
+    [106, "master-gato-castrado", "gato", "Adulto", "Gato adulto castrado", "Super premium, 36% de proteína", [7, 1, .5], "", "Castrados"],
+    [107, "master-gato-urinary", "gato", "Adulto", "Gato adulto urinary", "Super premium, 33% de proteína", [7, 1], "", "Urinary"]],
+  "Upper Crock": [
+    [111, "upper-grandes", "perro", "Adulto", "Perro adulto, razas medianas y grandes", "Premium, 24% de proteína", [15, 3], GRANDE],
+    [112, "upper-pequenas", "perro", "Adulto", "Perro adulto, razas pequeñas", "Premium, 28% de proteína", [15, 8, 3, 1.5], CHICA],
+    [113, "upper-cerdo", "perro", "Adulto", "Perro adulto, cerdo y arroz", "Premium, 26% de proteína", [15, 3]],
+    [114, "upper-criadores", "perro", "Adulto", "Perro adulto, criadores", "Premium, 24% de proteína", [21], "", "Criadores"],
+    [115, "upper-cachorro", "perro", "Cachorro", "Cachorro", "Premium, 28% de proteína", [15, 10, 3, 1.5]],
+    [116, "upper-gato", "gato", "Adulto", "Gato adulto", "Premium, 30% de proteína", [10, 3, .5]],
+    [117, "upper-gatito", "gato", "Gatito", "Gatito (kitten)", "Premium, 31% de proteína", [7, 1, .5]],
+    [118, "upper-gato-castrado", "gato", "Adulto", "Gato adulto castrado", "Premium, 30% de proteína", [10, 3, 1.5], "", "Castrados"],
+    [119, "upper-gato-urinary", "gato", "Adulto", "Gato adulto urinary", "Premium, 30% de proteína", [10, 3, 1.5], "", "Urinary"]],
+  "Gran Pastor": [
+    [121, "pastor-pequenas", "perro", "Adulto", "Perro adulto, razas pequeñas", "Premium, 28% de proteína", [15], CHICA],
+    [122, "pastor-criadores", "perro", "Adulto", "Perro adulto, criadores", "Premium, 24% de proteína", [21], "", "Criadores"],
+    [123, "pastor-cachorro", "perro", "Cachorro", "Cachorro", "Premium, 28% de proteína", [10]]],
+  "Gran Persa": [[126, "persa", "gato", "Adulto", "Gato adulto", "Premium, 30% de proteína", [10]]],
+  "Rey Can": [
+    [131, "reycan-carne", "perro", "Adulto", "Perro adulto, carne", "Premium, 21% de proteína", [22, 15]],
+    [132, "reycan-mix", "perro", "Adulto", "Perro adulto, mix de sabores", "Premium, 21% de proteína", [22, 15]],
+    [133, "reycan-pequena", "perro", "Adulto", "Perro adulto, mordida pequeña", "Premium, 21% de proteína", [15, 8], CHICA],
+    [134, "reycan-cachorro", "perro", "Cachorro", "Cachorro", "Premium, 28% de proteína", [10]]],
+  "Rey Cat": [[136, "reycat", "gato", "Adulto", "Gato adulto, pescado", "Premium, 28% de proteína", [10]]],
+  "Simpli Crock": [
+    [141, "simpli-carne", "perro", "Adulto", "Perro adulto, carne", "19% de proteína", [22, 15, 10, 3, 1.5]],
+    [142, "simpli-pollo", "perro", "Adulto", "Perro adulto, pollo", "19% de proteína", [22, 15]],
+    [143, "simpli-mix", "perro", "Adulto", "Perro adulto, carne, pollo y vegetales", "19% de proteína", [22, 15, 10, 3, 1.5]],
+    [144, "simpli-cachorro", "perro", "Cachorro", "Cachorro", "28% de proteína", [22, 10, 1.5]],
+    [145, "simpli-gato", "gato", "Adulto", "Gato adulto, pescado", "28% de proteína", [10, 1, .5]]],
+  "Tigre": [
+    [151, "tigre-carne", "perro", "Adulto", "Perro adulto, carne", "18% de proteína", [22, 15]],
+    [152, "tigre-gato", "gato", "Adulto", "Gato adulto, pescado", "28% de proteína", [10]]],
+  "Chasque": [
+    [156, "chasque-carne", "perro", "Adulto", "Perro adulto, carne", "18% de proteína", [22, 15, 10]],
+    [157, "chasque-mix", "perro", "Adulto", "Perro adulto, carne, vegetales y pollo", "18% de proteína", [15]],
+    [158, "chasque-gato", "gato", "Adulto", "Gato adulto, pescado", "28% de proteína", [10]]],
+}).flatMap(([marca, l]) => l.map(([id, foto, para, edad, nombre, detalle, kilos, mordida, cuidado]) => ({ id, marca, foto, para, edad, nombre, detalle, kilos, mordida, cuidado, linea: "TCG", cat: "alimento", tipo: "Balanceado" })));
+PRODUCTOS.unshift(...TCG);
+const logoMarca = (m) => `<img src="fotos/marca-${MARCAS_TCG[m]}.webp" alt="${m}" loading="lazy">`;
+const LOGO_TCG = `<img class="tcg" src="fotos/tcg.webp" alt="TCG" width="193" height="194">`;
+const lineaTcg = () => `<section class="linea-tcg" id="tcg"><div class="ancho"><div class="tcg-cab">${LOGO_TCG}<div><h2>Toda la línea TCG</h2><p>${Object.keys(MARCAS_TCG).length} marcas de alimento balanceado para perros y gatos, desde el de todos los días hasta el super premium.</p></div><a class="btn" href="${enlace({ linea: "TCG" })}">Ver los ${TCG.length} alimentos</a></div>
+  <div class="marcas">${Object.keys(MARCAS_TCG).map((m) => { const l = TCG.filter((p) => p.marca === m), d = new Set(l.map((p) => p.para)); return `<a href="${enlace({ linea: "TCG", marca: m })}"><span class="m-logo">${logoMarca(m)}</span><img class="m-bolsa" src="fotos/${l[0].foto}.webp" alt="" loading="lazy"><small>${d.size > 1 ? "Perros y gatos" : d.has("gato") ? "Gatos" : "Perros"}, ${l.length} ${l.length === 1 ? "producto" : "productos"}</small></a>`; }).join("")}<a class="m-todo" href="${enlace({ linea: "TCG" })}">${LOGO_TCG}<b>Ver toda la línea</b></a></div></div></section>`;
+
+
 /* ---------- catálogo ---------- */
 // Cada producto lleva: para (perro, gato o los dos), categoría, tipo y, si es alimento, edad, mordida y marca.
 // Los filtros salen de los productos cargados: si nadie tiene mordida, ese filtro no aparece.
 const CATS = { alimento: "Alimentos", accesorios: "Accesorios", higiene: "Higiene" };
-const CAMPOS = [["tipo", "Tipo"], ["edad", "Edad"], ["mordida", "Mordida"], ["marca", "Marca"]];
+const CAMPOS = [["marca", "Marca"], ["tipo", "Tipo"], ["edad", "Edad"], ["mordida", "Mordida"], ["cuidado", "Cuidado"]];
 const POR_TIPO = 4;
 let F = {};
 const leerFiltros = () => { F = Object.fromEntries(new URLSearchParams(location.hash.split("?")[1] || "")); };
 const enlace = (f) => { const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString(); return "#catalogo" + (q ? "?" + q : ""); };
 const plano = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const cumple = (p, f, menos) => (!f.para || !p.para || p.para === f.para) && (!f.cat || p.cat === f.cat) && CAMPOS.every(([k]) => k === menos || !f[k] || p[k] === f[k]) && plano(f.q || "").split(/\s+/).every((w) => plano([p.nombre, p.detalle, p.tipo, p.marca, p.edad, p.para, CATS[p.cat]].join(" ")).includes(w));
-const orden = { precio: (a, b) => a.precio - b.precio, precioAlto: (a, b) => b.precio - a.precio, vendidos: (a, b) => puesto(a) - puesto(b) };
+const cumple = (p, f, menos) => (!f.para || !p.para || p.para === f.para) && (!f.cat || p.cat === f.cat) && (!f.linea || p.linea === f.linea) && CAMPOS.every(([k]) => k === menos || !f[k] || p[k] === f[k]) && plano(f.q || "").split(/\s+/).every((w) => plano([p.nombre, p.detalle, p.tipo, p.marca, p.edad, p.mordida, p.cuidado, p.linea, p.para, CATS[p.cat]].join(" ")).includes(w));
+const orden = { precio: (a, b) => (a.precio ?? 1e9) - (b.precio ?? 1e9), precioAlto: (a, b) => (b.precio ?? 0) - (a.precio ?? 0), vendidos: (a, b) => puesto(a) - puesto(b) };
 const puesto = (p) => { const i = VENDIDOS.indexOf(p.id); return i < 0 ? 99 : i; };
 const opciones = (k) => { const c = new Map(); for (const p of PRODUCTOS) if (p[k] && cumple(p, F, k)) c.set(p[k], (c.get(p[k]) || 0) + 1); return [...c]; };
 
 const tarjetas = (lista, numerar) => lista.map((p, i) => `
-  <article class="prod" id="prod-${p.id}"><div class="foto">${numerar ? `<span class="puesto" aria-label="Puesto ${i + 1}">${i + 1}</span>` : ""}${ART[p.art]}</div>
-  <div class="etiqueta"><h3>${p.nombre}</h3><p class="gris">${p.detalle}</p><span class="precio num">${plata(p.precio)}</span><div data-accion="${p.id}">${accion(p)}</div></div></article>`).join("");
+  <article class="prod" id="prod-${p.id}"><div class="foto">${numerar ? `<span class="puesto" aria-label="Puesto ${i + 1}">${i + 1}</span>` : ""}${dibujo(p)}</div>
+  <div class="etiqueta">${p.marca ? `<span class="de">${p.marca}</span>` : ""}<h3>${p.nombre}</h3><p class="gris">${p.detalle}</p>${talles(p)}<span class="precio num${p.precio ? "" : " sin"}">${p.precio ? plata(p.precio) : "Precio a confirmar"}</span><div data-accion="${p.id}">${accion(p)}</div></div></article>`).join("");
+const dibujo = (p) => p.foto ? `<img src="fotos/${p.foto}.webp" alt="" loading="lazy" draggable="false">` : ART[p.art];
+const kg = (k) => k < 1 ? k * 1000 + " g" : String(k).replace(".", ",") + " kg";
+const talles = (p) => !p.kilos ? "" : p.kilos.length > 1 ? `<select class="kilos" data-kilos="${p.id}" aria-label="Tamaño de ${entero(p)}">${p.kilos.map((k) => `<option value="${k}" ${k === kilosDe(p) ? "selected" : ""}>${kg(k)}</option>`).join("")}</select>` : `<span class="kilos">${kg(p.kilos[0])}</span>`;
 const estante = (html, id = "") => `<div class="estantes"${id && ` id="${id}"`}>${html}</div>`;
 
-const titulo = () => F.q ? `Resultados para “${esc(F.q)}”` : (F.tipo ? esc(F.tipo) : CATS[F.cat] || "Todos los productos") + (F.para ? ` para ${F.para === "gato" ? "gatos" : "perros"}` : "");
+const titulo = () => F.q ? `Resultados para “${esc(F.q)}”` : (F.marca ? esc(F.marca) : F.linea ? "Línea TCG" : F.tipo ? esc(F.tipo) : CATS[F.cat] || "Todos los productos") + (F.para ? ` para ${F.para === "gato" ? "gatos" : "perros"}` : "");
 function resultados() {
   const l = PRODUCTOS.filter((p) => cumple(p, F)).sort(orden[F.orden] || orden.vendidos);
   if (!l.length) return `<div class="vacio"><img src="${IMG.gato}" alt=""><p>No encontramos nada con esos filtros.</p><a class="btn" href="#catalogo">Ver todos los productos</a></div>`;
-  if (F.tipo || F.q || F.orden) return estante(tarjetas(l));
+  if (!F.marca && !F.q && !F.orden && (F.linea || F.tipo === "Balanceado")) return Object.keys(MARCAS_TCG).map((m) => [m, l.filter((p) => p.marca === m)]).filter(([, x]) => x.length).map(([m, x]) => `<section class="gondola"><div class="gondola-cab"><h2 class="con-logo">${logoMarca(m)}</h2></div>${estante(tarjetas(x))}</section>`).join("");
+  if (F.marca || F.tipo || F.q || F.orden) return estante(tarjetas(l));
   const tipos = [...new Set(PRODUCTOS.map((p) => p.tipo))].map((t) => [t, l.filter((p) => p.tipo === t)]).filter(([, x]) => x.length);
   return tipos.map(([t, x]) => `<section class="gondola"><div class="gondola-cab"><h2>${t}</h2>${x.length > POR_TIPO ? `<a href="${enlace({ ...F, tipo: t })}">Ver los ${x.length}</a>` : ""}</div>${estante(tarjetas(x.slice(0, POR_TIPO)))}</section>`).join("");
 }
@@ -529,15 +616,18 @@ const filtros = () => {
   return `${activos.length ? `<div class="activos">${activos.map(([k]) => `<a href="${enlace({ ...F, [k]: "" })}" aria-label="Quitar ${esc(F[k])}">${esc(F[k])} <b>×</b></a>`).join("")}</div>` : ""}
   ${CAMPOS.map(([k, nombre]) => { const o = opciones(k); return o.length > 1 || F[k] ? `<fieldset><legend>${nombre}</legend>${o.map(([v, c]) => `<a class="opcion" href="${enlace({ ...F, [k]: F[k] === v ? "" : v })}" ${F[k] === v ? 'aria-current="true"' : ""}><span>${esc(v)}</span><small class="num">${c}</small></a>`).join("")}</fieldset>` : ""; }).join("")}`;
 };
-const catalogo = () => `<section class="cat-cab"><div class="ancho"><h1 id="cat-titulo">${titulo()}</h1>
-  <div class="para">${[["", "Los dos"], ["perro", "Perros"], ["gato", "Gatos"]].map(([v, t]) => `<a href="${enlace({ ...F, para: v, tipo: "", edad: "", mordida: "", marca: "" })}" ${(F.para || "") === v ? 'aria-current="true"' : ""}>${v ? `<img src="${IMG[v]}" alt="">` : ""}${t}</a>`).join("")}</div>
-  <div class="cats">${[["", "Todo"], ...Object.entries(CATS)].map(([v, t]) => `<a href="${enlace({ para: F.para, cat: v, orden: F.orden })}" ${(F.cat || "") === v ? 'aria-current="true"' : ""}>${t}</a>`).join("")}</div></div></section>
+const catalogo = () => `<section class="cat-cab"><div class="ancho">${volver()}<h1 id="cat-titulo">${titulo()}</h1>
+  <div class="para">${[["", "Los dos"], ["perro", "Perros"], ["gato", "Gatos"]].map(([v, t]) => `<a href="${enlace({ ...F, para: v, tipo: "", edad: "", mordida: "", marca: "", cuidado: "" })}" ${(F.para || "") === v ? 'aria-current="true"' : ""}>${v ? `<img src="${IMG[v]}" alt="">` : ""}${t}</a>`).join("")}</div>
+  <div class="cats">${[["", "Todo"], ...Object.entries(CATS)].map(([v, t]) => `<a href="${enlace({ para: F.para, cat: v, orden: F.orden })}" ${(F.cat || "") === v && !F.linea ? 'aria-current="true"' : ""}>${t}</a>`).join("")}<a class="pill-tcg" href="${enlace({ para: F.para, linea: "TCG", orden: F.orden })}" ${F.linea ? 'aria-current="true"' : ""}>${LOGO_TCG} Línea TCG</a></div></div></section>
 <div class="ancho cat-cuerpo"><aside><label for="busca-prod">Buscar</label><input id="busca-prod" type="search" placeholder="Ej.: cachorro, correa" value="${esc(F.q || "")}" autocomplete="off">
   <details class="filtros" ${innerWidth > 860 ? "open" : ""}><summary>Filtrar</summary><div id="filtros">${filtros()}</div></details></aside>
   <div class="cat-lista"><div class="cat-orden"><span id="cuenta-prod" aria-live="polite"></span><label>Ordenar <select id="orden" aria-label="Ordenar">${[["", "Más vendidos"], ["precio", "Menor precio"], ["precioAlto", "Mayor precio"]].map(([v, t]) => `<option value="${v}" ${(F.orden || "") === v ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
-  <div id="resultados">${resultados()}</div></div></div>`;
+  <div id="resultados">${resultados()}</div><p class="ver-todo">${volver()}</p></div></div>`;
+// el perro de acá es el mismo de la portada: al tocar, corre hasta el planeta
+const volver = () => `<a class="volver" href="#web"><span class="mini-planeta"><img src="${IMG.perro}" alt=""></span>Volver al inicio</a>`;
 const contar = () => { const x = $("#cuenta-prod"); if (x) { const c = PRODUCTOS.filter((p) => cumple(p, F)).length; x.textContent = c + (c === 1 ? " producto" : " productos"); } };
 document.addEventListener("input", (v) => {
+  if (v.target.dataset.kilos) { const p = producto(v.target.dataset.kilos); elegidos[p.id] = +v.target.value; document.querySelectorAll(`[data-kilos="${p.id}"]`).forEach((x) => (x.value = v.target.value)); return refrescar(); }
   if (v.target.id !== "busca-prod" && v.target.id !== "orden") return;
   F = v.target.id === "orden" ? { ...F, orden: v.target.value } : { para: F.para, q: v.target.value.trimStart(), orden: F.orden };
   history.replaceState(null, "", enlace(F));
@@ -577,47 +667,55 @@ document.addEventListener("input", (v) => { if (v.target.id === "q-gasto") gasto
 
 
 /* ---------- página web ---------- */
-// Dirección sacada del manual de marca. Horarios y WhatsApp: completar cuando los pase Mauricio.
+// Datos del local: los pasó José el 24/12/2026
 const NEGOCIO = { dir: "Córdoba 158, Oberá, Misiones", horarios: ["Lunes a viernes: 8 a 12 y 15 a 20", "Sábados: 8 a 12:30"], tel: "3755 52-7005", whatsapp: "5493755527005", instagram: "planetamascota.petshop" };
 const DIR = NEGOCIO.dir;
 const IR = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Córdoba 158, Oberá, Misiones, Argentina");
 // lo que va parado sobre el planeta: dibujo, título, texto, cómo se nombra y a qué parte del catálogo lleva
 const PARADAS = [
   ["gato", "Todo para tu gato", "Alimento, piedras, juguetes y su propia cama.", "todo para gatos", { para: "gato" }],
-  ["perro", "Alimento para perros", "Para cada edad, con mordida pequeña, mediana o grande.", "alimento para perros", { para: "perro", cat: "alimento", tipo: "Balanceado" }],
+  ["perro", "Alimento para perros", "Cachorros y adultos, de razas pequeñas, medianas y grandes.", "alimento para perros", { para: "perro", cat: "alimento", tipo: "Balanceado" }],
+  ["tcg", "Toda la línea TCG", "Nueve marcas de balanceado para perros y gatos.", "la línea TCG", { linea: "TCG" }],
   ["lata", "Latas y sobres", "Para darle un gusto o mezclar con el balanceado.", "latas y sobres", { cat: "alimento", tipo: "Latas y sobres" }],
   ["collar", "Listos para el paseo", "Collares y correas para perros y gatos.", "collares y correas", { cat: "accesorios", tipo: "Collares y correas" }],
   ["piedras", "Piedras sanitarias", "Comunes y aglomerantes, en bolsa chica o grande.", "piedras sanitarias", { para: "gato", cat: "higiene", tipo: "Piedras sanitarias" }],
   ["cachorro", "Recién llegado a casa", "Alimento para cachorros, según el tamaño que va a tener.", "alimento para cachorros", { para: "perro", cat: "alimento", tipo: "Balanceado", edad: "Cachorro" }],
   ["pelota", "Hora de jugar", "Pelotas y juguetes para gastar energía.", "juguetes", { cat: "accesorios", tipo: "Juguetes" }],
   ["cama", "Y después, la siesta", "Camas con funda que se lava.", "camas", { cat: "accesorios", tipo: "Camas" }],
-  ["gatito", "Alimento para gatos", "Gatitos, adultos, castrados y seniors.", "alimento para gatos", { para: "gato", cat: "alimento", tipo: "Balanceado" }],
+  ["gatito", "Alimento para gatos", "Gatitos, adultos, castrados y urinary.", "alimento para gatos", { para: "gato", cat: "alimento", tipo: "Balanceado" }],
   ["shampoo", "Baño y cuidado", "Shampoo para todo tipo de pelo.", "baño y cuidado", { cat: "higiene", tipo: "Baño y cuidado" }],
 ];
 const PASO = 360 / (PARADAS.length * 2), PASEO = [...PARADAS, ...PARADAS].map(([k], i) => ({ g: PASO * (i + .5), k, i: i % PARADAS.length }));
 const palabras = (t) => t.split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ");
 
-const producto = (id) => PRODUCTOS.find((p) => p.id === +id);
-const renglones = () => PRODUCTOS.filter((p) => e.carrito[p.id]).map((p) => ({ ...p, cant: e.carrito[p.id] }));
-const total = () => renglones().reduce((s, r) => s + r.precio * r.cant, 0);
-const contador = (p) => `<div class="cant"><button data-menos="${p.id}" aria-label="Quitar uno de ${p.nombre}">−</button><span class="num">${e.carrito[p.id]}</span><button data-sumar="${p.id}" aria-label="Agregar uno de ${p.nombre}">+</button></div>`;
-const accion = (p) => e.carrito[p.id] ? contador(p) : `<button class="btn chico" data-sumar="${p.id}" aria-label="Agregar ${p.nombre}">Agregar</button>`;
+const FOTO_PARADA = { perro: "master-grandes", tcg: "upper-criadores", cachorro: "simpli-cachorro", gatito: "persa" };
+const producto = (id) => PRODUCTOS.find((p) => p.id === parseInt(id, 10));
+// en el carrito, cada tamaño de una bolsa es un renglón: "101|20"
+const elegidos = {}, kilosDe = (p) => elegidos[p.id] ?? p.kilos[0], clave = (p) => p.k || (p.kilos ? p.id + "|" + kilosDe(p) : String(p.id));
+const entero = (p) => (p.marca ? p.marca + ", " + p.nombre.toLowerCase() : p.nombre) + (p.k && p.kilos ? ", " + kg(+p.k.split("|")[1]) : "");
+const renglones = () => Object.entries(e.carrito).map(([k, cant]) => ({ ...producto(k), k, cant })).filter((p) => p.id);
+const total = () => renglones().reduce((s, r) => s + (r.precio || 0) * r.cant, 0);
+const importe = (r) => { const t = total(), f = r.some((x) => !x.precio); return !f ? plata(t) : t ? plata(t) + " + lo que falta confirmar" : "A confirmar"; };
+const contador = (p) => `<div class="cant"><button data-menos="${clave(p)}" aria-label="Quitar uno de ${entero(p)}">−</button><span class="num">${e.carrito[clave(p)]}</span><button data-sumar="${clave(p)}" aria-label="Agregar uno de ${entero(p)}">+</button></div>`;
+const accion = (p) => e.carrito[clave(p)] ? contador(p) : `<button class="btn chico" data-sumar="${clave(p)}" aria-label="Agregar ${entero(p)}">Agregar</button>`;
 const masVendidos = () => VENDIDOS.map(producto).filter((p) => !vendidosDe || !p.para || p.para === vendidosDe).slice(0, 10);
 
 const web = () => `
 <section class="escena" id="paseo" aria-label="Portada">
   <div class="cartel"><h1 id="lema">${palabras("Todo lo que necesita tu mascota")}</h1>
     <p id="lema-txt">Alimentos, accesorios e higiene para perros y gatos. Pedí por WhatsApp o vení al local.</p>
-    <div class="acciones"><a class="btn" href="#catalogo">Ver productos</a><a class="btn linea" href="#donde">Cómo llegar</a></div></div>
-  <div class="planeta"><div class="suelo">${PASEO.map((x) => `<div class="cosa c-${x.k}" style="transform:rotate(${x.g}deg)"><a href="${enlace(PARADAS[x.i][4])}" tabindex="-1" aria-hidden="true" draggable="false">${x.k === "gato" ? `<img src="${IMG.gato}" alt="" draggable="false">` : ART[x.k]}</a></div>`).join("")}</div></div>
+    <div class="acciones"><a class="btn" href="#catalogo">Ver productos</a><a class="btn linea" href="#donde">Cómo llegar</a></div>
+    <a class="con-tcg" href="#tcg">Con toda la línea ${LOGO_TCG}</a></div>
+  <div class="planeta"><div class="suelo">${PASEO.map((x) => `<div class="cosa c-${x.k}" style="transform:rotate(${x.g}deg)"><a href="${enlace(PARADAS[x.i][4])}" tabindex="-1" aria-hidden="true" draggable="false">${x.k === "gato" ? `<img src="${IMG.gato}" alt="" draggable="false">` : FOTO_PARADA[x.k] ? `<img class="bolsa" src="fotos/${FOTO_PARADA[x.k]}.webp" alt="" width="100" height="160" draggable="false">` : ART[x.k]}</a></div>`).join("")}</div></div>
   <div class="perro"><button id="saltar" aria-label="Hacer saltar al perro"><img src="${IMG.perro}" alt="" draggable="false"></button></div>
   <div class="pasear"><button data-paso="-1" aria-label="Pasear hacia la izquierda">←</button><a id="visitar" href="#catalogo">Deslizá para pasear</a><button data-paso="1" aria-label="Pasear hacia la derecha">→</button></div>
 </section>
 <section class="franja" id="productos"><div class="ancho"><h2>Los más vendidos</h2><div class="cats">${[["", "Todos"], ["perro", "Para perros"], ["gato", "Para gatos"]].map(([v, t]) => `<button data-vendidos="${v}" aria-pressed="${v === vendidosDe}">${t}</button>`).join("")}</div></div></section>
 <div class="pared"><div class="ancho"><div class="vidriera"><div class="toldo"><i></i></div><div class="adentro">${estante(tarjetas(masVendidos(), true), "grilla")}<div class="vidrio"></div></div></div><p class="ver-todo"><a class="btn" href="#catalogo">Ver los ${PRODUCTOS.length} productos</a></p></div></div>
+${lineaTcg()}
 <section class="buscas"><div class="ancho"><h2>¿Qué estás buscando?</h2><div class="rubros">
-  ${[["perro", "Para tu perro", [["Cachorros", { cat: "alimento", edad: "Cachorro" }], ["Adultos", { cat: "alimento", edad: "Adulto" }], ["Seniors", { cat: "alimento", edad: "Senior" }], ["Mordida pequeña", { cat: "alimento", mordida: "Pequeña" }], ["Mordida grande", { cat: "alimento", mordida: "Grande" }], ["Snacks", { cat: "alimento", tipo: "Snacks" }]]],
-     ["gato", "Para tu gato", [["Gatitos", { cat: "alimento", edad: "Gatito" }], ["Adultos", { cat: "alimento", edad: "Adulto" }], ["Seniors", { cat: "alimento", edad: "Senior" }], ["Latas y sobres", { cat: "alimento", tipo: "Latas y sobres" }], ["Piedras sanitarias", { cat: "higiene", tipo: "Piedras sanitarias" }]]]]
+  ${[["perro", "Para tu perro", [["Cachorros", { cat: "alimento", edad: "Cachorro" }], ["Adultos", { cat: "alimento", edad: "Adulto" }], ["Razas pequeñas", { cat: "alimento", mordida: CHICA }], ["Medianas y grandes", { cat: "alimento", mordida: GRANDE }], ["Snacks", { cat: "alimento", tipo: "Snacks" }]]],
+     ["gato", "Para tu gato", [["Gatitos", { cat: "alimento", edad: "Gatito" }], ["Adultos", { cat: "alimento", edad: "Adulto" }], ["Castrados", { cat: "alimento", cuidado: "Castrados" }], ["Urinary", { cat: "alimento", cuidado: "Urinary" }], ["Latas y sobres", { cat: "alimento", tipo: "Latas y sobres" }], ["Piedras sanitarias", { cat: "higiene", tipo: "Piedras sanitarias" }]]]]
     .map(([k, t, l]) => `<div class="rubro r-${k}"><img src="${IMG[k]}" alt=""><h3><a href="${enlace({ para: k })}">${t}</a></h3><div class="chapitas">${l.map(([x, f]) => `<a href="${enlace({ para: k, ...f })}">${x}</a>`).join("")}</div></div>`).join("")}
   ${[["accesorios", "Accesorios", ["collar", "pelota", "cama"]], ["higiene", "Higiene", ["piedras", "shampoo"]]].map(([k, t, a]) => `<a class="rubro chico" href="${enlace({ cat: k })}"><h3>${t}</h3><p>${[...new Set(PRODUCTOS.filter((p) => p.cat === k).map((p) => p.tipo))].join(", ")}</p><div class="dibujos">${a.map((x) => ART[x]).join("")}</div></a>`).join("")}
 </div></div></section>
@@ -630,7 +728,7 @@ const web = () => `
     <div class="mapa-botones"><button data-mapa="centro">Volver al local</button><button data-mapa="vuelta" aria-pressed="false">Dar una vuelta</button></div></div>
   <div class="datos"><dl><div><dt>Dirección</dt><dd>${DIR}</dd></div><div><dt>Horarios</dt><dd>${NEGOCIO.horarios.join("<br>")}</dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/${NEGOCIO.whatsapp}" target="_blank" rel="noopener">${NEGOCIO.tel}</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/${NEGOCIO.instagram}/" target="_blank" rel="noopener">@${NEGOCIO.instagram}</a></dd></div></dl>
     <a class="btn chico" href="${IR}" target="_blank" rel="noopener">Abrir en Google Maps</a><button class="btn chico linea" id="copiar">Copiar dirección</button></div></div></section>
-<footer class="pie-web"><div class="ancho"><img src="${IMG.negro}" alt="Planeta Mascota, Alimentos y Accesorios"><p>${DIR}<br><a href="https://wa.me/${NEGOCIO.whatsapp}" target="_blank" rel="noopener">WhatsApp ${NEGOCIO.tel}</a><br><a href="https://www.instagram.com/${NEGOCIO.instagram}/" target="_blank" rel="noopener">@${NEGOCIO.instagram}</a></p><p>Demo. Los productos y los precios son de ejemplo.</p></div></footer>`;
+<footer class="pie-web"><div class="ancho"><img src="${IMG.negro}" alt="Planeta Mascota, Alimentos y Accesorios"><p>${DIR}<br><a href="https://wa.me/${NEGOCIO.whatsapp}" target="_blank" rel="noopener">WhatsApp ${NEGOCIO.tel}</a><br><a href="https://www.instagram.com/${NEGOCIO.instagram}/" target="_blank" rel="noopener">@${NEGOCIO.instagram}</a></p><a class="pie-tcg" href="${enlace({ linea: "TCG" })}">${LOGO_TCG}<span>Con toda la línea TCG</span></a><p>Demo. La línea TCG es real y está sin precio. Los demás productos y precios son de ejemplo.</p></div></footer>`;
 
 /* carrito */
 function refrescar() {
@@ -647,7 +745,7 @@ function cambiar(id, cuanto) {
 }
 function rebotar() { if (!quieto.matches) $("#ver-carrito").animate([{ transform: "scale(1)" }, { transform: "scale(1.28) rotate(-8deg)" }, { transform: "scale(.94)" }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" }); }
 function volar(id) {
-  const o = $(`#prod-${id} .foto svg`); if (!o || quieto.matches) return rebotar();
+  const o = $(`#prod-${parseInt(id, 10)} .foto > :is(svg, img)`); if (!o || quieto.matches) return rebotar();
   const a = o.getBoundingClientRect(), b = $("#ver-carrito").getBoundingClientRect();
   const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
   const caja = document.createElement("div"); caja.className = "vuela"; caja.append(o.cloneNode(true));
@@ -659,16 +757,16 @@ function volar(id) {
 }
 function abrirCarrito() {
   const d = $("#carrito"), r = renglones(), c = cliente(e.sesion);
-  d.innerHTML = `<div class="cab"><h2>Tu pedido</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>${r.length ? `<div class="cosas">` + r.map((x) => `<div class="renglon"><span class="mini">${ART[x.art]}</span><div><b>${x.nombre}</b><br><span class="gris num">${plata(x.precio * x.cant)}</span></div>${contador(x)}</div>`).join("") + `</div>
-    <div class="total num"><span>Total</span><span>${plata(total())}</span></div>
-    <p class="suma">${c ? `Con esta compra sumás <b>${pts(ganaria(total()))}</b> cuando el local la cobre.` : `Esta compra vale <b>${pts(ganaria(total()))}</b>. <a href="#puntos" data-cerrar>Ingresá o creá tu cuenta</a> para sumarlos.`}</p>
+  d.innerHTML = `<div class="cab"><h2>Tu pedido</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>${r.length ? `<div class="cosas">` + r.map((x) => `<div class="renglon"><span class="mini">${dibujo(x)}</span><div><b>${entero(x)}</b><br><span class="gris num">${x.precio ? plata(x.precio * x.cant) : "Precio a confirmar"}</span></div>${contador(x)}</div>`).join("") + `</div>
+    <div class="total num"><span>Total</span><span>${importe(r)}</span></div>
+    <p class="suma">${r.some((x) => !x.precio) ? `El local te confirma por WhatsApp lo que falta. ${c ? "Los puntos se suman" : `<a href="#puntos" data-cerrar>Ingresá o creá tu cuenta</a> para sumar puntos: se cargan`} sobre lo que pagues.` : c ? `Con esta compra sumás <b>${pts(ganaria(total()))}</b> cuando el local la cobre.` : `Esta compra vale <b>${pts(ganaria(total()))}</b>. <a href="#puntos" data-cerrar>Ingresá o creá tu cuenta</a> para sumarlos.`}</p>
     <button class="btn" id="enviar">Pedir por WhatsApp</button>` : `<div class="vacio"><img src="${IMG.gato}" alt=""><p>Todavía no agregaste nada.</p><a class="btn" href="#catalogo" data-cerrar>Ver productos</a></div>`}`;
   if (!d.open) d.showModal();
 }
 function pedir() {
   const r = renglones(), c = cliente(e.sesion), t = total(); if (!r.length) return;
-  const texto = "Hola Planeta Mascota, quiero hacer este pedido:\n" + r.map((x) => `• ${x.cant} x ${x.nombre} (${x.detalle})`).join("\n") + `\nTotal: ${plata(t)}` + (c ? `\nMi cuenta: ${c.nombre}, ${c.tel}` : "");
-  e.pedidos.unshift({ id: Date.now(), cliente: c ? c.id : null, items: r.map((x) => ({ nombre: x.nombre, cant: x.cant })), total: t, f: new Date().toISOString() });
+  const texto = "Hola Planeta Mascota, quiero hacer este pedido:\n" + r.map((x) => `• ${x.cant} x ${entero(x)}${x.kilos ? "" : ` (${x.detalle})`}${x.precio ? "" : " (sin precio)"}`).join("\n") + `\nTotal: ${importe(r)}` + (c ? `\nMi cuenta: ${c.nombre}, ${c.tel}` : "");
+  e.pedidos.unshift({ id: Date.now(), cliente: c ? c.id : null, items: r.map((x) => ({ nombre: entero(x), cant: x.cant })), total: t, falta: r.some((x) => !x.precio), f: new Date().toISOString() });
   e.carrito = {}; guardar(); refrescar();
   $("#carrito").innerHTML = `<div class="cab"><h2>Pedido listo</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div><p class="gris">Ya aparece en el panel del local. Este es el mensaje de WhatsApp:</p><div class="mensaje">${esc(texto)}</div><a class="btn" href="https://wa.me/${digitos(NEGOCIO.whatsapp)}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Abrir WhatsApp</a>${NEGOCIO.whatsapp ? "" : `<p class="gris nota">Falta cargar el número del local: por ahora WhatsApp te deja elegir a quién mandarlo.</p>`}`;
 }
@@ -727,12 +825,12 @@ function animar() {
   v.addEventListener("pointermove", (x) => { const c = v.getBoundingClientRect(); v.style.setProperty("--mx", x.clientX - c.left + "px"); v.style.setProperty("--my", x.clientY - c.top + "px"); });
   if (quieto.matches || !("IntersectionObserver" in window)) return;
   mira = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("llego"); mira.unobserve(x.target); } }), { threshold: .15 });
-  document.querySelectorAll(".prod,.club-texto,.pasos li,.rubro,.calc,.mapa,.datos").forEach((x) => { x.classList.add("entra"); x.style.setProperty("--i", x.matches(".prod,.pasos li,.rubro") ? [...x.parentNode.children].indexOf(x) % 5 : 0); mira.observe(x); });
+  document.querySelectorAll(".prod,.club-texto,.pasos li,.rubro,.marcas a,.calc,.mapa,.datos").forEach((x) => { x.classList.add("entra"); x.style.setProperty("--i", x.matches(".prod,.pasos li,.rubro,.marcas a") ? [...x.parentNode.children].indexOf(x) % 5 : 0); mira.observe(x); });
 }
 function filtrar() {
   document.querySelectorAll("[data-vendidos]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.vendidos === vendidosDe));
   $("#grilla").innerHTML = tarjetas(masVendidos(), true);
-  if (!quieto.matches) document.querySelectorAll(".prod .foto svg").forEach((x, i) => x.animate([{ transform: "translateY(-60px)", opacity: 0 }, { transform: "translateY(4px)", opacity: 1, offset: .75 }, { transform: "none" }], { duration: 420, delay: i * 45, fill: "backwards", easing: "ease-out" }));
+  if (!quieto.matches) document.querySelectorAll("#grilla .foto > :is(svg, img)").forEach((x, i) => x.animate([{ transform: "translateY(-60px)", opacity: 0 }, { transform: "translateY(4px)", opacity: 1, offset: .75 }, { transform: "none" }], { duration: 420, delay: i * 45, fill: "backwards", easing: "ease-out" }));
 }
 
 // Mapa que se mueve, con estilo propio. MapLibre (código libre) + OpenFreeMap: sin clave ni costo.
@@ -874,7 +972,7 @@ const listaClientes = () => {
   const r = e.clientes.filter((c) => !t || (c.nombre + " " + c.mascota).toLowerCase().includes(t) || (d && c.tel.includes(d)));
   return r.map((c) => `<li><button data-elegir="${c.id}" ${c.id === elegido && !alta ? 'aria-current="true"' : ""}><span><b>${esc(c.nombre)}</b><small>${esc(c.mascota || c.tel)}</small></span><b class="num">${n(saldo(c))}</b></button></li>`).join("") || `<li class="gris" style="padding:12px">No hay clientes con ese dato. Podés darlo de alta.</li>`;
 };
-const pedidosPanel = () => !e.pedidos.length ? "" : `<section class="hoja pedidos"><h3>Pedidos de la web (${e.pedidos.length})</h3><ul class="lista">${e.pedidos.map((p) => { const c = cliente(p.cliente); return `<li><div><b>${c ? esc(c.nombre) : "Sin cuenta"}</b><small>${p.items.map((x) => x.cant + " x " + esc(x.nombre)).join(", ")}</small></div><b class="num">${plata(p.total)}</b><span class="filas"><button class="btn chico" data-cobrar="${p.id}">${c ? "Cobrado, sumar " + pts(ganaria(p.total)) : "Cobrado"}</button><button class="btn chico linea" data-anular="${p.id}">Anular</button></span></li>`; }).join("")}</ul></section>`;
+const pedidosPanel = () => !e.pedidos.length ? "" : `<section class="hoja pedidos"><h3>Pedidos de la web (${e.pedidos.length})</h3><ul class="lista">${e.pedidos.map((p) => { const c = cliente(p.cliente); return `<li><div><b>${c ? esc(c.nombre) : "Sin cuenta"}</b><small>${p.items.map((x) => x.cant + " x " + esc(x.nombre)).join(", ")}</small></div>${p.falta ? `<label class="cobro">Total cobrado <input data-total="${p.id}" inputmode="numeric" autocomplete="off" placeholder="Ej.: 25.000"></label>` : `<b class="num">${plata(p.total)}</b>`}<span class="filas"><button class="btn chico" data-cobrar="${p.id}">${!c ? "Cobrado" : p.falta ? "Cobrado, sumar puntos" : "Cobrado, sumar " + pts(ganaria(p.total))}</button><button class="btn chico linea" data-anular="${p.id}">Anular</button></span></li>`; }).join("")}</ul></section>`;
 function vistaLocal() {
   const c = cliente(elegido) || e.clientes[0], s = saldo(c);
   const movs = e.clientes.flatMap((x) => x.movs);
@@ -902,7 +1000,14 @@ function pintar() {
   refrescar(); calcular(); contar(); if (v === "web") animar(); else prepararPaseo();
   actual = v;
 }
+// entre pantallas, el perro viaja de un lugar al otro (donde el navegador lo permite)
 function navegar() {
+  const viaja = document.startViewTransition && !quieto.matches && !document.hidden && actual !== vista() && ["web", "catalogo"].includes(vista()) && !document.getElementById(location.hash.slice(1) || "-");
+  if (!viaja) return ir();
+  document.documentElement.classList.add("viaja");
+  const t = document.startViewTransition(ir); t.ready.catch(() => {}); t.finished.catch(() => {}).then(() => document.documentElement.classList.remove("viaja"));
+}
+function ir() {
   const v = vista(), cambio = actual !== v, y = scrollY;
   if (cambio) pintar();
   else if (v === "catalogo") { const abierto = $(".filtros").open; pintar(); $(".filtros").open = abierto; const tope = $(".cat-cuerpo").offsetTop - 90; return scrollTo({ top: Math.min(y, tope), behavior: "instant" }); }
@@ -928,7 +1033,7 @@ document.addEventListener("click", (ev) => {
     if (d.sumar && !enCarrito) volar(id);
     cambiar(id, d.sumar ? 1 : -1);
     if (enCarrito) abrirCarrito();
-    const zona = enCarrito ? dlg : $("#prod-" + id);
+    const zona = enCarrito ? dlg : $("#prod-" + parseInt(id, 10));
     (zona && (zona.querySelector(`[data-${d.sumar ? "sumar" : "menos"}="${id}"]`) || zona.querySelector("[data-sumar],[data-cerrar]")))?.focus({ preventScroll: true });
   }
   else if (d.paso) paseo.paso(+d.paso);
@@ -951,7 +1056,9 @@ document.addEventListener("click", (ev) => {
   }
   else if (d.cobrar || d.anular) {
     const p = e.pedidos.find((x) => x.id === +(d.cobrar || d.anular)); if (!p) return;
-    const c = d.cobrar && cliente(p.cliente), m = c && { f: new Date().toISOString(), det: "Pedido web de " + plata(p.total), pts: ganaria(p.total) };
+    const caja = $(`[data-total="${p.id}"]`), monto = p.falta && d.cobrar ? enteros(caja.value) : p.total;
+    if (d.cobrar && !(monto > 0)) { caja.focus(); return avisar("Escribí cuánto cobraste"); }
+    const c = d.cobrar && cliente(p.cliente), m = c && { f: new Date().toISOString(), det: "Pedido web de " + plata(monto), pts: ganaria(monto) };
     e.pedidos = e.pedidos.filter((x) => x !== p); if (m && m.pts) c.movs.unshift(m); if (c) { elegido = c.id; alta = false; }
     guardar(); pintar(); avisar(d.anular ? "Pedido anulado" : c ? `${c.nombre} sumó ${pts(m.pts)}` : "Pedido cobrado", () => { e.pedidos.unshift(p); if (m) sacar(c, m)(); });
   }
@@ -989,7 +1096,7 @@ document.addEventListener("submit", (ev) => {
   }
 });
 $("#logo").src = IMG.h;
-pintar(); if (location.hash) navegar();
+pintar(); if (location.hash) ir();
 </script>
 </body>
 </html>
