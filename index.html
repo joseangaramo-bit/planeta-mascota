@@ -240,13 +240,11 @@ select{min-height:46px;padding:6px 12px;border:2px solid #8a8a8a;border-radius:1
 .pin::before{content:"";position:absolute;left:50%;bottom:-25px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--negro);border:4px solid var(--naranja)}
 .pin img{display:block;width:100%;height:auto;position:relative;z-index:1;transition:transform .2s}
 .pin:hover img{transform:scale(1.07)}
-@keyframes cae{from{opacity:0;transform:translateY(calc(-100% - 220px))}}
 .mapa-vivo{position:absolute!important;inset:0;opacity:0;visibility:hidden;transition:opacity .6s}
 .listo .mapa-vivo{opacity:1;visibility:visible}
 .listo .dibujo,.listo .credito{visibility:hidden}
 .punto{width:0;height:0}
-.punto .pin{left:0;top:0;display:block;opacity:0}
-.cayo .punto .pin{opacity:1;animation:cae .55s cubic-bezier(.3,1.5,.5,1) backwards}
+.punto .pin{left:0;top:0;display:block}
 .yo{background:#fff;color:var(--negro);font:800 14px Figtree,sans-serif;padding:6px 12px;border-radius:99px;border:3px solid var(--naranja)}
 .mapa-botones{position:absolute;z-index:3;right:14px;bottom:38px;display:none;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .listo .mapa-botones{display:flex}
@@ -780,8 +778,10 @@ function sacarMapa() { pararVuelta(); miraMapa?.disconnect(); vivo?.remove(); vi
 function prepararMapa() {
   sacarMapa();
   const caja = $(".mapa"); if (!caja || !("IntersectionObserver" in window)) return;
-  miraMapa = new IntersectionObserver((x) => { if (x.some((y) => y.isIntersecting)) { miraMapa.disconnect(); encender(caja).catch(() => {}); } }, { rootMargin: "1600px" });
-  miraMapa.observe(caja);
+  // arranca con el primer movimiento de la página: cuando la persona llega, ya está dibujado
+  let ya = false; const prende = () => { if (ya || !caja.isConnected) return; ya = true; miraMapa.disconnect(); encender(caja).catch(() => {}); };
+  miraMapa = new IntersectionObserver((x) => x.some((y) => y.isIntersecting) && prende(), { rootMargin: "1600px" });
+  miraMapa.observe(caja); addEventListener("scroll", prende, { once: true, passive: true });
 }
 async function encender(caja) {
   await cargarLibreria(); if (!caja.isConnected) return;
@@ -816,7 +816,7 @@ function botonMapa(que, b) {
   pararVuelta(); mapa.flyTo({ ...mapa.final, duration: 1000 });
 }
 // deja la librería lista apenas la página termina de abrir, así el mapa ya está cuando la persona llega
-addEventListener("load", () => setTimeout(() => cargarLibreria().catch(() => {}), 1200));
+addEventListener("load", () => setTimeout(() => cargarLibreria().catch(() => {}), 300));
 
 
 /* ---------- cuenta y puntos del cliente ---------- */
