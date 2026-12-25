@@ -149,7 +149,7 @@ span.kilos{display:flex;align-items:center;min-height:44px}
 /* línea TCG */
 .linea-tcg{padding:0 0 84px}
 .tcg-cab{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;margin-bottom:26px}
-.tcg-cab .tcg{width:104px;box-shadow:0 4px 16px #0003}.tcg-cab p{color:var(--gris);margin-top:8px;max-width:36em}
+.tcg-cab .tcg{width:76px;box-shadow:0 4px 16px #0003}.tcg-cab p{color:var(--gris);margin-top:8px;max-width:36em}
 .marcas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .marcas a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 12px 16px;border-radius:20px;background:var(--fondo);text-decoration:none;transition:background .2s}
 .marcas a:hover{background:var(--claro)}
@@ -157,17 +157,15 @@ span.kilos{display:flex;align-items:center;min-height:44px}
 .m-bolsa{height:150px;width:auto;margin:12px 0 14px;transition:transform .35s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 4px 5px #0003)}
 .marcas a:hover .m-bolsa{transform:translateY(-6px) rotate(-3deg)}
 .marcas small{font-size:.9rem;font-weight:600;margin-top:auto}
-.marcas .m-todo{justify-content:center;gap:16px;background:var(--negro);color:#fff}.marcas .m-todo:hover{background:#3a3a3a}.m-todo .tcg{width:96px}
-.con-tcg{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:12px;font-weight:700;text-decoration:none}.con-tcg .tcg{width:46px;box-shadow:0 2px 8px #0003}.con-tcg:hover{text-decoration:underline}
 .cosa .bolsa{width:auto;height:104px}
 .con-logo img{display:block;height:52px;width:auto}
 .cats .pill-tcg{gap:9px;padding:4px 18px 4px 5px}.pill-tcg .tcg{width:36px}
 .pie-tcg{display:flex!important;align-items:center;gap:12px;text-decoration:none;font-weight:700}.pie-web .pie-tcg img{width:62px}
 .pie-tcg small{display:block;font-weight:400}
 
-/* TCG, sponsor oficial: un sello chico en cada pantalla */
+/* TCG, representante oficial: un sello chico arriba en cada pantalla, y nada más, para dejar lugar a otras marcas */
 .sponsor{display:flex;align-items:center;gap:10px;margin:0 auto 0 4px;padding-left:18px;border-left:2px solid var(--linea);min-height:48px;font-size:.85rem;font-weight:700;line-height:1.15;text-align:right;text-decoration:none}
-.sponsor .tcg{width:44px;box-shadow:0 2px 8px #0003;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.sponsor:hover .tcg{transform:scale(1.12) rotate(-6deg)}
+.sponsor .tcg{width:40px;box-shadow:0 2px 8px #0003;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.sponsor:hover .tcg{transform:scale(1.12) rotate(-6deg)}
 .sponsor-tira{display:none}
 
 /* ficha del alimento */
@@ -410,15 +408,15 @@ input:focus{border-color:var(--negro)}
 #aviso.ver{transform:translate(-50%,0);visibility:visible}
 #aviso button{background:none;border:0;color:var(--naranja);font-weight:800;text-decoration:underline;min-height:44px}
 
-@media(max-width:1000px){.marcas{grid-template-columns:repeat(3,minmax(0,1fr))}.marcas .m-todo{display:none}.pasos{grid-template-columns:1fr 1fr}.cat-lista .estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.club-texto,.calc-arriba{grid-template-columns:1fr}.club-texto .btn{justify-self:start}}
+@media(max-width:1000px){.marcas{grid-template-columns:repeat(3,minmax(0,1fr))}.pasos{grid-template-columns:1fr 1fr}.cat-lista .estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.estantes{grid-template-columns:repeat(3,minmax(0,1fr))}.club-texto,.calc-arriba{grid-template-columns:1fr}.club-texto .btn{justify-self:start}}
 @media(max-width:860px){
   .demo{padding:0 14px;gap:0 14px;font-size:.8rem}.demo-nota{font-size:0}.demo-nota::before{content:"Demo";font-size:.8rem}
   #cabeza .ancho{height:68px;gap:10px}#cabeza .marca img{width:126px}
   .ico{padding:0;min-width:48px}#ver-carrito{width:48px;height:48px}
-  .sponsor{display:none}body:not([data-vista=web],[data-vista=local]) .sponsor-tira{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:var(--fondo);font-weight:700;font-size:.95rem;text-decoration:none}.sponsor-tira .tcg{width:32px;box-shadow:0 1px 5px #0003}
+  .sponsor{display:none}body:not([data-vista=local]) .sponsor-tira{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:#fff;border-bottom:1px solid var(--linea);font-weight:700;font-size:.9rem;text-decoration:none}.sponsor-tira .tcg{width:32px;box-shadow:0 1px 5px #0003}
   #ficha{padding:16px 18px 20px}.f-cuerpo{grid-template-columns:1fr;gap:22px}.f-foto img{height:200px}.f-compra h2{font-size:1.45rem}
   .contacto{top:auto;right:8px;bottom:calc(92px + env(safe-area-inset-bottom));gap:8px}.contacto a{width:48px;height:48px}
-  .escena{--suelo:78%;--d:1300px;height:clamp(560px,calc(100svh - 106px),760px)}
+  .escena{--suelo:78%;--d:1300px;height:clamp(560px,calc(100svh - 150px),760px)}
   .cartel h1{font-size:clamp(2.1rem,min(10.6vw,6.4vh),3.4rem)}
   .cartel p{font-size:1.05rem;margin:12px auto 16px}
   .perro{width:118px;margin-left:-59px}
@@ -428,14 +426,14 @@ input:focus{border-color:var(--negro)}
   .ver-todo{margin-top:24px}.rubros{gap:12px}.rubro{grid-column:1/-1;padding:24px;min-height:0}.chapitas{padding-top:92px}.rubro>img{width:150px}
   .cat-cab{padding:22px 0}.cat-cab h1{margin-bottom:16px}.para{display:flex;margin-right:0}.para a{flex:1;justify-content:center;padding:6px 8px;gap:7px}.para a img{height:24px}
   .cat-cab .cats{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:0 20px}
-  .cat-cab .cats a{flex:none;padding:8px 16px}.cat-cab .cats .pill-tcg{order:-1;padding:4px 16px 4px 5px}
+  .cat-cab .cats a{flex:none;padding:8px 16px}.cat-cab .cats .pill-tcg{padding:4px 16px 4px 5px}
   .cat-orden label{font-size:0}#cuenta-prod{white-space:nowrap}.cat-orden select{font-size:1rem}
   .cat-cuerpo{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}.cat-cuerpo aside{position:static;max-height:none}
   .filtros{margin-top:12px;border:2px solid var(--negro);border-radius:14px;padding:0 16px}.filtros summary{display:block;font-weight:800;padding:12px 0;cursor:pointer}.filtros[open]{padding-bottom:14px}
   .cat-lista .estantes{grid-template-columns:1fr 1fr;padding:16px 2px 18px}
   #cabeza nav{display:flex}#cabeza nav a{display:none}body[data-vista=web] #cabeza nav a:nth-child(2){display:inline}
-  .tcg-cab{grid-template-columns:auto 1fr;gap:16px}.tcg-cab .tcg{width:76px}.tcg-cab .btn{grid-column:1/-1}.marcas{gap:8px}.marcas a{padding:12px 6px}.m-logo{height:44px}.m-logo img{max-height:40px;max-width:84px}.m-bolsa{height:104px}.marcas small{font-size:.85rem}.linea-tcg{padding-bottom:56px}
-  .cosa .bolsa{width:auto;height:76px}.con-tcg{margin-top:6px}.con-tcg .tcg{width:40px}#cuenta span{display:none}
+  .tcg-cab{grid-template-columns:auto 1fr;gap:16px}.tcg-cab .tcg{width:60px}.tcg-cab .btn{grid-column:1/-1}.marcas{gap:8px}.marcas a{padding:12px 6px}.m-logo{height:44px}.m-logo img{max-height:40px;max-width:84px}.m-bolsa{height:104px}.marcas small{font-size:.85rem}.linea-tcg{padding-bottom:56px}
+  .cosa .bolsa{width:auto;height:76px}#cuenta span{display:none}
   .pasear{gap:10px}#visitar.listo{min-width:0;flex:0 1 210px;padding:8px 14px 10px;font-size:1rem}
   .pasos{gap:10px}.pasos li{padding:16px}
   .vidriera{padding:0 8px 8px}.toldo{margin:0 -12px}.adentro{padding:46px 4px 24px}
@@ -458,18 +456,21 @@ input:focus{border-color:var(--negro)}
 
 .linea-tcg{scroll-margin-top:28px}
 #cabeza nav a{white-space:nowrap}
-@media (max-width:1000px){.sponsor span{display:none}.sponsor{padding-left:14px}#cabeza .ancho{gap:18px}#cabeza nav{gap:18px}}
+@media (min-width:861px) and (max-width:1000px){.sponsor span{display:none}.sponsor{padding-left:14px}#cabeza .ancho{gap:18px}#cabeza nav{gap:18px}}
 @media (max-width:860px){.pie-web .ancho{padding-right:56px}}
+.m-nombre{font-size:1.9rem;font-weight:900;letter-spacing:-.02em;line-height:52px}
+.invita{position:relative}.invita .invita-tcg{position:absolute;right:22px;top:22px}.invita .invita-tcg img{width:56px;margin:0;animation:none}
+@media (max-width:1000px){.marcas a:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <div class="demo"><span class="demo-nota">Demo con precios inventados</span><a href="#web">Página web</a><a href="#local">Panel del local</a><button class="demo-reset" id="reset">Empezar de nuevo</button></div>
 <header id="cabeza"><div class="ancho"><a href="#web" class="marca"><img id="logo" alt="Planeta Mascota, inicio" width="1286" height="473"></a>
-  <a class="sponsor" href="#catalogo?linea=TCG"><span>Sponsor<br>oficial</span><img class="tcg" src="fotos/tcg.webp" alt="TCG" width="193" height="194"></a>
+  <a class="sponsor" href="#catalogo?linea=TCG"><span>Representante<br>oficial</span><img class="tcg" src="fotos/tcg.webp" alt="TCG" width="193" height="194"></a>
   <nav aria-label="Secciones"><a href="#web" class="a-inicio">Inicio</a><a href="#catalogo">Productos</a><a href="#puntos-info">Puntos</a><a href="#donde">El local</a></nav>
   <a class="ico" id="cuenta" href="#puntos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 20.5c.8-4.3 4-6 8-6s7.200 1.700 8 6"/></svg><span>Ingresar</span></a>
   <button class="ico" id="ver-carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4h3l2.300 11h10.400l2.300-8H6.300"/><circle cx="9.500" cy="19.300" r="1.500"/><circle cx="16.800" cy="19.300" r="1.500"/></svg><b id="cuantos" class="num" hidden></b></button></div></header>
-<a class="sponsor-tira" href="#catalogo?linea=TCG"><img class="tcg" src="fotos/tcg.webp" alt="" width="193" height="194"><span>TCG, sponsor oficial</span></a>
+<a class="sponsor-tira" href="#catalogo?linea=TCG"><img class="tcg" src="fotos/tcg.webp" alt="TCG" width="193" height="194"><span>Representante oficial</span></a>
 <main id="app"></main>
 <div class="contacto" role="group" aria-label="Contacto directo"><a id="c-wa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a id="c-ig" target="_blank" rel="noopener" aria-label="Ver el Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></div>
 <dialog id="ficha"></dialog>
@@ -569,7 +570,7 @@ function avisar(texto, deshacer) {
 /* ---------- línea TCG (Tit Can Gross S.A.) ---------- */
 // Nombres, proteína, pesos y fotos: titcangross.com.ar, leído el 24/12/2026. Sin precio hasta que lo pase Mauricio.
 // [id, foto, para, edad, nombre, gama y proteína, kilos, mordida, cuidado]
-const MARCAS_TCG = { "Master Crock": "master-crock", "Upper Crock": "upper-crock", "Gran Pastor": "gran-pastor", "Gran Persa": "gran-persa", "Rey Can": "rey-can", "Rey Cat": "rey-cat", "Simpli Crock": "simpli-crock", "Tigre": "tigre", "Chasque": "chasque" };
+const MARCAS_TCG = { "Master Crock": "master-crock", "Upper Crock": "upper-crock", "Gran Pastor": "gran-pastor", "Gran Persa": "gran-persa", "Rey Can": "rey-can", "Rey Cat": "rey-cat", "Simpli Crock": "simpli-crock", "Tigre": "tigre", "Chasque": "chasque", "Has": "" };
 const CHICA = "Pequeña", GRANDE = "Mediana y grande";
 const TCG = Object.entries({
   "Master Crock": [
@@ -614,12 +615,19 @@ const TCG = Object.entries({
     [156, "chasque-carne", "perro", "Adulto", "Perro adulto, carne", "18% de proteína", [22, 15, 10]],
     [157, "chasque-mix", "perro", "Adulto", "Perro adulto, carne, vegetales y pollo", "18% de proteína", [15]],
     [158, "chasque-gato", "gato", "Adulto", "Gato adulto, pescado", "28% de proteína", [10]]],
+  // Has no está en el sitio de TCG: marca en su Instagram, bolsas y fotos de agropar.com.ar (publicación de 2020)
+  "Has": [
+    [162, "has-premium", "perro", "Adulto", "Perro adulto premium", "Alimento balanceado completo", [20]],
+    [161, "has-carne", "perro", "Adulto", "Perro adulto, carne", "Alimento balanceado completo", [15]]],
 }).flatMap(([marca, l]) => l.map(([id, foto, para, edad, nombre, detalle, kilos, mordida, cuidado]) => ({ id, marca, foto, para, edad, nombre, detalle, kilos, mordida, cuidado, linea: "TCG", cat: "alimento", tipo: "Balanceado" })));
-PRODUCTOS.unshift(...TCG);
-const logoMarca = (m) => `<img src="fotos/marca-${MARCAS_TCG[m]}.webp" alt="${m}" loading="lazy">`;
+// Rinty no es de TCG, así que no lleva linea. Bolsas y foto: huellitasrawson.mitiendanube.com, 24/12/2026
+const OTRAS = [{ id: 171, marca: "Rinty", foto: "rinty", para: "perro", edad: "Adulto", nombre: "Perro adulto", detalle: "Alimento balanceado completo", kilos: [20, 15], cat: "alimento", tipo: "Balanceado" }];
+PRODUCTOS.unshift(...TCG, ...OTRAS);
+const BALANCEADOS = [...Object.keys(MARCAS_TCG), ...new Set(OTRAS.map((p) => p.marca))];
+const logoMarca = (m) => !MARCAS_TCG[m] ? `<b class="m-nombre">${m}</b>` : `<img src="fotos/marca-${MARCAS_TCG[m]}.webp" alt="${m}" loading="lazy">`;
 const LOGO_TCG = `<img class="tcg" src="fotos/tcg.webp" alt="TCG" width="193" height="194">`;
-const lineaTcg = () => `<section class="linea-tcg" id="tcg"><div class="ancho"><div class="tcg-cab">${LOGO_TCG}<div><h2>TCG, nuestro sponsor oficial</h2><p>Tenemos toda su línea: ${Object.keys(MARCAS_TCG).length} marcas de alimento balanceado para perros y gatos, desde el de todos los días hasta el super premium.</p></div><a class="btn" href="${enlace({ linea: "TCG" })}">Ver los ${TCG.length} alimentos</a></div>
-  <div class="marcas">${Object.keys(MARCAS_TCG).map((m) => { const l = TCG.filter((p) => p.marca === m), d = new Set(l.map((p) => p.para)); return `<a href="${enlace({ linea: "TCG", marca: m })}"><span class="m-logo">${logoMarca(m)}</span><img class="m-bolsa" src="fotos/${l[0].foto}.webp" alt="" loading="lazy"><small>${d.size > 1 ? "Perros y gatos" : d.has("gato") ? "Gatos" : "Perros"}, ${l.length} ${l.length === 1 ? "producto" : "productos"}</small></a>`; }).join("")}<a class="m-todo" href="${enlace({ linea: "TCG" })}">${LOGO_TCG}<b>Ver toda la línea</b></a></div></div></section>`;
+const lineaTcg = () => `<section class="linea-tcg" id="tcg"><div class="ancho"><div class="tcg-cab">${LOGO_TCG}<div><h2>Representante oficial de TCG</h2><p>${Object.keys(MARCAS_TCG).length} marcas de balanceado para perros y gatos. En el catálogo también vas a encontrar otras.</p></div><a class="btn linea" href="${enlace({ linea: "TCG" })}">Ver los ${TCG.length} alimentos</a></div>
+  <div class="marcas">${Object.keys(MARCAS_TCG).map((m) => { const l = TCG.filter((p) => p.marca === m), d = new Set(l.map((p) => p.para)); return `<a href="${enlace({ linea: "TCG", marca: m })}"><span class="m-logo">${logoMarca(m)}</span><img class="m-bolsa" src="fotos/${l[0].foto}.webp" alt="" loading="lazy"><small>${d.size > 1 ? "Perros y gatos" : d.has("gato") ? "Gatos" : "Perros"}, ${l.length} ${l.length === 1 ? "producto" : "productos"}</small></a>`; }).join("")}</div></div></section>`;
 
 
 /* ---------- ficha de cada alimento TCG ---------- */
@@ -675,7 +683,7 @@ function abrirFicha(id) {
   <div class="f-compra"><h2>${p.nombre}</h2><p class="gris">${p.detalle}</p>${talles(p)}<span class="precio num${p.precio ? "" : " sin"}">${p.precio ? plata(p.precio) : "Precio a confirmar"}</span><div data-accion="${p.id}">${accion(p)}</div></div>
   <div><h3>Qué le aporta</h3><ul class="aporta">${x[8].map((t) => `<li>${t}</li>`).join("")}</ul></div>
   <div><h3>Información nutricional</h3><table class="nutri">${filas.map(([a, b]) => `<tr><th scope="row">${a}</th><td class="num">${b}</td></tr>`).join("")}</table></div></div>
-  <p class="f-pie">${LOGO_TCG}<span><b>Sponsor oficial</b>Datos publicados por TCG, el fabricante.${["Urinary", "Castrados", "Light"].includes(p.cuidado) ? " Si tu mascota tiene un problema de salud, consultá antes con tu veterinario." : ""}</span></p>`;
+  <p class="f-pie"><span>Datos publicados por TCG, el fabricante.${["Urinary", "Castrados", "Light"].includes(p.cuidado) ? " Si tu mascota tiene un problema de salud, consultá antes con tu veterinario." : ""}</span></p>`;
   d.setAttribute("aria-label", entero(p)); if (!d.open) d.showModal(); d.scrollTop = 0;
 }
 
@@ -695,8 +703,8 @@ const puesto = (p) => { const i = VENDIDOS.indexOf(p.id); return i < 0 ? 99 : i;
 const opciones = (k) => { const c = new Map(); for (const p of PRODUCTOS) if (p[k] && cumple(p, F, k)) c.set(p[k], (c.get(p[k]) || 0) + 1); return [...c]; };
 
 const tarjetas = (lista, numerar) => lista.map((p, i) => `
-  <article class="prod" id="prod-${p.id}"><div class="foto"${p.linea ? ` data-ficha="${p.id}"` : ""}>${numerar ? `<span class="puesto" aria-label="Puesto ${i + 1}">${i + 1}</span>` : ""}${dibujo(p)}</div>
-  <div class="etiqueta">${p.marca ? `<span class="de">${p.marca}</span>` : ""}<h3>${p.nombre}</h3><p class="gris">${p.detalle}</p>${p.linea ? `<button class="enlace ver-ficha" data-ficha="${p.id}" aria-label="Ver la ficha de ${entero(p)}">Ver ficha</button>` : ""}${talles(p)}<span class="precio num${p.precio ? "" : " sin"}">${p.precio ? plata(p.precio) : "Precio a confirmar"}</span><div data-accion="${p.id}">${accion(p)}</div></div></article>`).join("");
+  <article class="prod" id="prod-${p.id}"><div class="foto"${NUTRI[p.id] ? ` data-ficha="${p.id}"` : ""}>${numerar ? `<span class="puesto" aria-label="Puesto ${i + 1}">${i + 1}</span>` : ""}${dibujo(p)}</div>
+  <div class="etiqueta">${p.marca ? `<span class="de">${p.marca}</span>` : ""}<h3>${p.nombre}</h3><p class="gris">${p.detalle}</p>${NUTRI[p.id] ? `<button class="enlace ver-ficha" data-ficha="${p.id}" aria-label="Ver la ficha de ${entero(p)}">Ver ficha</button>` : ""}${talles(p)}<span class="precio num${p.precio ? "" : " sin"}">${p.precio ? plata(p.precio) : "Precio a confirmar"}</span><div data-accion="${p.id}">${accion(p)}</div></div></article>`).join("");
 const dibujo = (p) => p.foto ? `<img src="fotos/${p.foto}.webp" alt="" loading="lazy" draggable="false">` : ART[p.art];
 const kg = (k) => k < 1 ? k * 1000 + " g" : String(k).replace(".", ",") + " kg";
 const talles = (p) => !p.kilos ? "" : p.kilos.length > 1 ? `<select class="kilos" data-kilos="${p.id}" aria-label="Tamaño de ${entero(p)}">${p.kilos.map((k) => `<option value="${k}" ${k === kilosDe(p) ? "selected" : ""}>${kg(k)}</option>`).join("")}</select>` : `<span class="kilos">${kg(p.kilos[0])}</span>`;
@@ -706,7 +714,7 @@ const titulo = () => F.q ? `Resultados para “${esc(F.q)}”` : (F.marca ? esc(
 function resultados() {
   const l = PRODUCTOS.filter((p) => cumple(p, F)).sort(orden[F.orden] || orden.vendidos);
   if (!l.length) return `<div class="vacio"><img src="${IMG.gato}" alt=""><p>No encontramos nada con esos filtros.</p><a class="btn" href="#catalogo">Ver todos los productos</a></div>`;
-  if (!F.marca && !F.q && !F.orden && (F.linea || F.tipo === "Balanceado")) return Object.keys(MARCAS_TCG).map((m) => [m, l.filter((p) => p.marca === m)]).filter(([, x]) => x.length).map(([m, x]) => `<section class="gondola"><div class="gondola-cab"><h2 class="con-logo">${logoMarca(m)}</h2></div>${estante(tarjetas(x))}</section>`).join("");
+  if (!F.marca && !F.q && !F.orden && (F.linea || F.tipo === "Balanceado")) return BALANCEADOS.map((m) => [m, l.filter((p) => p.marca === m)]).filter(([, x]) => x.length).map(([m, x]) => `<section class="gondola"><div class="gondola-cab"><h2 class="con-logo">${logoMarca(m)}</h2></div>${estante(tarjetas(x))}</section>`).join("");
   if (F.marca || F.tipo || F.q || F.orden) return estante(tarjetas(l));
   const tipos = [...new Set(PRODUCTOS.map((p) => p.tipo))].map((t) => [t, l.filter((p) => p.tipo === t)]).filter(([, x]) => x.length);
   return tipos.map(([t, x]) => `<section class="gondola"><div class="gondola-cab"><h2>${t}</h2>${x.length > POR_TIPO ? `<a href="${enlace({ ...F, tipo: t })}">Ver los ${x.length}</a>` : ""}</div>${estante(tarjetas(x.slice(0, POR_TIPO)))}</section>`).join("");
@@ -775,7 +783,7 @@ const IR = "https://www.google.com/maps/search/?api=1&query=" + encodeURICompone
 const PARADAS = [
   ["gato", "Todo para tu gato", "Alimento, piedras, juguetes y su propia cama.", "todo para gatos", { para: "gato" }],
   ["perro", "Alimento para perros", "Cachorros y adultos, de razas pequeñas, medianas y grandes.", "alimento para perros", { para: "perro", cat: "alimento", tipo: "Balanceado" }],
-  ["tcg", "Toda la línea TCG", "Nueve marcas de balanceado para perros y gatos.", "la línea TCG", { linea: "TCG" }],
+  ["tcg", "Toda la línea TCG", "Diez marcas de balanceado para perros y gatos.", "la línea TCG", { linea: "TCG" }],
   ["lata", "Latas y sobres", "Para darle un gusto o mezclar con el balanceado.", "latas y sobres", { cat: "alimento", tipo: "Latas y sobres" }],
   ["collar", "Listos para el paseo", "Collares y correas para perros y gatos.", "collares y correas", { cat: "accesorios", tipo: "Collares y correas" }],
   ["piedras", "Piedras sanitarias", "Comunes y aglomerantes, en bolsa chica o grande.", "piedras sanitarias", { para: "gato", cat: "higiene", tipo: "Piedras sanitarias" }],
@@ -800,26 +808,25 @@ const contador = (p) => `<div class="cant"><button data-menos="${clave(p)}" aria
 const accion = (p) => e.carrito[clave(p)] ? contador(p) : `<button class="btn chico" data-sumar="${clave(p)}" aria-label="Agregar ${entero(p)}">Agregar</button>`;
 const masVendidos = () => VENDIDOS.map(producto).filter((p) => !vendidosDe || !p.para || p.para === vendidosDe).slice(0, 10);
 
-const pie = () => `<footer class="pie-web"><div class="ancho"><img src="${IMG.negro}" alt="Planeta Mascota, Alimentos y Accesorios"><p>${DIR}<br><a href="https://wa.me/${NEGOCIO.whatsapp}" target="_blank" rel="noopener">WhatsApp ${NEGOCIO.tel}</a><br><a href="https://www.instagram.com/${NEGOCIO.instagram}/" target="_blank" rel="noopener">@${NEGOCIO.instagram}</a></p><a class="pie-tcg" href="${enlace({ linea: "TCG" })}">${LOGO_TCG}<span>Sponsor oficial<small>Toda la línea TCG, acá</small></span></a><p>Demo. La línea TCG es real y está sin precio. Los demás productos y precios son de ejemplo.</p></div></footer>`;
+const pie = () => `<footer class="pie-web"><div class="ancho"><img src="${IMG.negro}" alt="Planeta Mascota, Alimentos y Accesorios"><p>${DIR}<br><a href="https://wa.me/${NEGOCIO.whatsapp}" target="_blank" rel="noopener">WhatsApp ${NEGOCIO.tel}</a><br><a href="https://www.instagram.com/${NEGOCIO.instagram}/" target="_blank" rel="noopener">@${NEGOCIO.instagram}</a></p><a class="pie-tcg" href="${enlace({ linea: "TCG" })}">${LOGO_TCG}<span>Representante oficial</span></a><p>Demo. La línea TCG es real y está sin precio. Los demás productos y precios son de ejemplo.</p></div></footer>`;
 const web = () => `
 <section class="escena" id="paseo" aria-label="Portada">
   <div class="cartel"><h1 id="lema">${palabras("Todo lo que necesita tu mascota")}</h1>
     <p id="lema-txt">Alimentos, accesorios e higiene para perros y gatos. Pedí por WhatsApp o vení al local.</p>
-    <div class="acciones"><a class="btn" href="#catalogo">Ver productos</a><a class="btn linea" href="#donde">Cómo llegar</a></div>
-    <a class="con-tcg" href="#tcg">Sponsor oficial ${LOGO_TCG}</a></div>
+    <div class="acciones"><a class="btn" href="#catalogo">Ver productos</a><a class="btn linea" href="#donde">Cómo llegar</a></div></div>
   <div class="planeta"><div class="suelo">${PASEO.map((x) => `<div class="cosa c-${x.k}" style="transform:rotate(${x.g}deg)"><a href="${enlace(PARADAS[x.i][4])}" tabindex="-1" aria-hidden="true" draggable="false">${x.k === "gato" ? `<img src="${IMG.gato}" alt="" draggable="false">` : FOTO_PARADA[x.k] ? `<img class="bolsa" src="fotos/${FOTO_PARADA[x.k]}.webp" alt="" width="100" height="160" draggable="false">` : ART[x.k]}</a></div>`).join("")}</div></div>
   <div class="perro"><button id="saltar" aria-label="Hacer saltar al perro"><img src="${IMG.perro}" alt="" draggable="false"></button></div>
   <div class="pasear"><button data-paso="-1" aria-label="Pasear hacia la izquierda">←</button><a id="visitar" href="#catalogo">Deslizá para pasear</a><button data-paso="1" aria-label="Pasear hacia la derecha">→</button></div>
 </section>
 <section class="franja" id="productos"><div class="ancho"><h2>Los más vendidos</h2><div class="cats">${[["", "Todos"], ["perro", "Para perros"], ["gato", "Para gatos"]].map(([v, t]) => `<button data-vendidos="${v}" aria-pressed="${v === vendidosDe}">${t}</button>`).join("")}</div></div></section>
 <div class="pared"><div class="ancho"><div class="vidriera"><div class="toldo"><i></i></div><div class="adentro">${estante(tarjetas(masVendidos(), true), "grilla")}<div class="vidrio"></div></div></div><p class="ver-todo"><a class="btn" href="#catalogo">Ver los ${PRODUCTOS.length} productos</a></p></div></div>
-${lineaTcg()}
 <section class="buscas"><div class="ancho"><h2>¿Qué estás buscando?</h2><div class="rubros">
   ${[["perro", "Para tu perro", [["Cachorros", { cat: "alimento", edad: "Cachorro" }], ["Adultos", { cat: "alimento", edad: "Adulto" }], ["Razas pequeñas", { cat: "alimento", mordida: CHICA }], ["Medianas y grandes", { cat: "alimento", mordida: GRANDE }], ["Snacks", { cat: "alimento", tipo: "Snacks" }]]],
      ["gato", "Para tu gato", [["Gatitos", { cat: "alimento", edad: "Gatito" }], ["Adultos", { cat: "alimento", edad: "Adulto" }], ["Castrados", { cat: "alimento", cuidado: "Castrados" }], ["Urinary", { cat: "alimento", cuidado: "Urinary" }], ["Latas y sobres", { cat: "alimento", tipo: "Latas y sobres" }], ["Piedras sanitarias", { cat: "higiene", tipo: "Piedras sanitarias" }]]]]
     .map(([k, t, l]) => `<div class="rubro r-${k}"><img src="${IMG[k]}" alt=""><h3><a href="${enlace({ para: k })}">${t}</a></h3><div class="chapitas">${l.map(([x, f]) => `<a href="${enlace({ para: k, ...f })}">${x}</a>`).join("")}</div></div>`).join("")}
   ${[["accesorios", "Accesorios", ["collar", "pelota", "cama"]], ["higiene", "Higiene", ["piedras", "shampoo"]]].map(([k, t, a]) => `<a class="rubro chico" href="${enlace({ cat: k })}"><h3>${t}</h3><p>${[...new Set(PRODUCTOS.filter((p) => p.cat === k).map((p) => p.tipo))].join(", ")}</p><div class="dibujos">${a.map((x) => ART[x]).join("")}</div></a>`).join("")}
 </div></div></section>
+${lineaTcg()}
 <section class="club" id="puntos-info"><div class="ancho"><div class="club-texto"><h2>Cada compra te suma puntos</h2>
   <p>Los juntás en tu cuenta y los cambiás por premios en el local.</p>
   <a class="btn" href="#puntos">${cliente(e.sesion) ? "Ver mis puntos" : "Crear mi cuenta"}</a></div>${explicacion()}${calculadora()}</div></section>
@@ -861,7 +868,7 @@ function abrirCarrito() {
   d.innerHTML = `<div class="cab"><h2>Tu pedido</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>${r.length ? `<div class="cosas">` + r.map((x) => `<div class="renglon"><span class="mini">${dibujo(x)}</span><div><b>${entero(x)}</b><br><span class="gris num">${x.precio ? plata(x.precio * x.cant) : "Precio a confirmar"}</span></div>${contador(x)}</div>`).join("") + `</div>
     <div class="total num"><span>Total</span><span>${importe(r)}</span></div>
     <p class="suma">${r.some((x) => !x.precio) ? `El local te confirma por WhatsApp lo que falta. ${c ? "Los puntos se suman" : `<a href="#puntos" data-cerrar>Ingresá o creá tu cuenta</a> para sumar puntos: se cargan`} sobre lo que pagues.` : c ? `Con esta compra sumás <b>${pts(ganaria(total()))}</b> cuando el local la cobre.` : `Esta compra vale <b>${pts(ganaria(total()))}</b>. <a href="#puntos" data-cerrar>Ingresá o creá tu cuenta</a> para sumarlos.`}</p>
-    <button class="btn" id="enviar">Pedir por WhatsApp</button><p class="f-pie">${LOGO_TCG}<span><b>TCG, sponsor oficial</b>de Planeta Mascota</span></p>` : `<div class="vacio"><img src="${IMG.gato}" alt=""><p>Todavía no agregaste nada.</p><a class="btn" href="#catalogo" data-cerrar>Ver productos</a></div>`}`;
+    <button class="btn" id="enviar">Pedir por WhatsApp</button>` : `<div class="vacio"><img src="${IMG.gato}" alt=""><p>Todavía no agregaste nada.</p><a class="btn" href="#catalogo" data-cerrar>Ver productos</a></div>`}`;
   if (!d.open) d.showModal();
 }
 function pedir() {
@@ -1031,7 +1038,7 @@ const movimientos = (c) => c.movs.length ? c.movs.map((m) => `<li><div>${esc(m.d
 
 function vistaPuntos() {
   const c = cliente(e.sesion);
-  if (!c) { const crear = modo === "crear"; return `<div class="ancho entrar"><div class="invita"><img src="${IMG.perro}" alt=""><h2>Sumá puntos con cada compra</h2><p>1 punto por cada ${plata(e.pesos)}. El primer premio está a ${pts(premios()[0].pts)}.</p><p>Para comprar no hace falta cuenta. Para sumar y canjear puntos, sí.</p></div>
+  if (!c) { const crear = modo === "crear"; return `<div class="ancho entrar"><div class="invita"><a class="invita-tcg" href="${enlace({ linea: "TCG" })}" aria-label="Representante oficial de TCG">${LOGO_TCG}</a><img src="${IMG.perro}" alt=""><h2>Sumá puntos con cada compra</h2><p>1 punto por cada ${plata(e.pesos)}. El primer premio está a ${pts(premios()[0].pts)}.</p><p>Para comprar no hace falta cuenta. Para sumar y canjear puntos, sí.</p></div>
     <div class="caja"><div class="solapas"><button data-modo="crear" aria-pressed="${crear}">Crear cuenta</button><button data-modo="entrar" aria-pressed="${!crear}">Ya tengo cuenta</button></div>
     <form id="${crear ? "crear" : "entrar"}" novalidate>
       ${crear ? `<label for="c-nombre">Nombre y apellido</label><input id="c-nombre" autocomplete="name">` : ""}
